@@ -78,6 +78,7 @@ jobs:
 
   release:
     needs: [source, checks, binaries]
+    environment: release
     runs-on: ubuntu-latest
     permissions:
       contents: write
