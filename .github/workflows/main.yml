@@ -78,6 +78,7 @@ jobs:
 
   release:
     needs: [source, checks, binaries]
+    environment: release
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -203,6 +204,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ vars.HOMEBREW_TAP }}
+          permission-contents: write
       - name: Update the Homebrew formula
         if: steps.tap-token.outputs.token != ''
         env:

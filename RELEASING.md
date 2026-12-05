@@ -37,7 +37,7 @@ fails the token step before release-please starts.
 1. Install the `zgeoff-release-bot` App (GitHub, Settings, Developer settings, GitHub Apps) on
    `zgeoff/slooks`. It needs Contents and Pull requests, read and write.
 2. In the repo settings, add the Actions variable `RELEASE_APP_ID` (the App's client id) and the
-   Actions secret `RELEASE_APP_PRIVATE_KEY` (the `.pem` contents).
+   secret `RELEASE_APP_PRIVATE_KEY` in the `release` environment (the `.pem` contents).
 3. Repo Settings, Actions, General: check "Allow GitHub Actions to create and approve pull
    requests".
 
