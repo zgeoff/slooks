@@ -24,8 +24,8 @@ run built and tested.
 
 The `publish` and `release-assets` jobs ship only when the release tag points at the run's own
 commit. When another push lands while the merge's run still waits in the queue, the newer run
-replaces it. The newer run then tags the release at the older merge commit and ships nothing for it, with a warning. That
-release has no binaries and no npm version until a person attaches and publishes them.
+replaces it. The newer run then tags the release at the older merge commit and ships nothing for it,
+with a warning. For that release, attach the binaries and publish the npm version by hand.
 
 ## Binaries
 
@@ -78,8 +78,8 @@ that repository.
 
 ### npm trusted publisher
 
-The trusted publisher on npmjs.com names repo `zgeoff/slooks`, workflow `main.yml` and environment
-`release`, and allows `npm publish`. To set it, or to move it after the workflow file or the
+On npmjs.com, name repo `zgeoff/slooks`, workflow `main.yml` and environment `release` in the
+trusted publisher, and allow `npm publish`. To set it, or to move it after the workflow file or the
 environment changes, run this at the repo root with the `npm-first-publish` script from the owner's
 `npm-publish` skill:
 
@@ -99,7 +99,7 @@ machine and prints the trusted publisher settings to add.
 - The release is tagged and a later job failed: rerun the failed jobs of that run in the Actions
   tab, within 7 days, while its artifacts last. `publish` skips a version npm already holds, and
   `release-assets` uploads only the files the release lacks.
-- `publish` fails with `ENEEDAUTH`: the trusted publisher names another workflow or environment. Fix
+- `publish` fails with `ENEEDAUTH`: npm's trusted publisher is set to another workflow or environment. Fix
   it as [npm trusted publisher](#npm-trusted-publisher) says, then rerun the failed jobs.
 - To cut a specific version, put `Release-As: X.Y.Z` in the footer of a commit that lands on `main`.
   With squash merges, that is the squash commit body:

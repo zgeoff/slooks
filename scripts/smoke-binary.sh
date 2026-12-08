@@ -4,7 +4,9 @@
 # names the missing token.
 #
 #   scripts/smoke-binary.sh <path to the binary>
-set -euo pipefail
+# No pipefail: `send` exits non-zero by design, and each check reads only
+# grep's status.
+set -eu
 
 bin="$1"
 
