@@ -164,7 +164,7 @@ jobs:
   # it as well, and HOMEBREW_TAP set to its name (see RELEASING.md). An empty
   # HOMEBREW_TAP skips the job.
   homebrew:
-    needs: release-assets
+    needs: [binaries, release-assets]
     if: >-
       ${{ !cancelled() && needs.release-assets.result == 'success' &&
       needs.release-assets.outputs.version != '' && vars.HOMEBREW_TAP != '' }}
@@ -213,4 +213,6 @@ jobs:
           GH_TOKEN: ${{ steps.tap-token.outputs.token }}
           TAP: ${{ github.repository_owner }}/${{ vars.HOMEBREW_TAP }}
           VERSION: ${{ needs.release-assets.outputs.version }}
-        run: bun run --silent ci:update-homebrew-tap "$VERSION" "$RUNNER_TEMP/SHA256SUMS"
+          SUMS_SHA256: ${{ needs.binaries.outputs.sums-sha256 }}
+        run:
+          bun run --silent ci:update-homebrew-tap "$VERSION" "$RUNNER_TEMP/SHA256SUMS" "$SUMS_SHA256"

@@ -25,7 +25,7 @@ run built and tested.
 The `publish` and `release-assets` jobs ship only when the release tag points at the run's own
 commit. When another push lands while the merge's run still waits in the queue, the newer run
 replaces it. The newer run then tags the release at the older merge commit and ships nothing for it,
-with a warning. For that release, attach the binaries and publish the npm version by hand.
+with a warning. No workflow in this repo ships that release afterwards.
 
 ## Binaries
 
@@ -73,7 +73,8 @@ commits it with a token from the release App:
 2. Add the Actions variable `HOMEBREW_TAP` = `homebrew-tap` (the repository name, not the slug).
 
 An empty `HOMEBREW_TAP` skips the `homebrew` job. When the App lacks access to the tap, the job
-fails, and npm and the binaries are already out. `brew install zgeoff/tap/slooks` then resolves to
+fails after the binaries are on the release. The job checks the release's `SHA256SUMS` against the
+digest the build output, and leaves a formula for a newer version alone. `brew install zgeoff/tap/slooks` then resolves to
 that repository.
 
 ### npm trusted publisher
@@ -99,6 +100,9 @@ machine and prints the trusted publisher settings to add.
 - The release is tagged and a later job failed: rerun the failed jobs of that run in the Actions
   tab, within 7 days, while its artifacts last. `publish` skips a version npm already holds, and
   `release-assets` uploads only the files the release lacks.
+- `release-assets` fails on a file of the same name with other content: a failed upload can leave
+  an empty placeholder asset on the release. Delete the placeholder from the release, then rerun the
+  failed jobs.
 - `publish` fails with `ENEEDAUTH`: npm's trusted publisher is set to another workflow or
   environment. Fix it as [npm trusted publisher](#npm-trusted-publisher) says, then rerun the failed
   jobs.
