@@ -15,8 +15,6 @@ set -eu
 
 releases=${SLOOKS_RELEASES_URL:-https://github.com/zgeoff/slooks/releases}
 dir=${SLOOKS_INSTALL_DIR:-$HOME/.local/bin}
-name=slooks
-repo=zgeoff/slooks
 
 fail() {
   echo "slooks: $*" >&2
@@ -57,14 +55,15 @@ trap 'rm -rf "$tmp"' EXIT
 curl -fsSL "$releases/download/$tag/SHA256SUMS" -o "$tmp/SHA256SUMS" ||
   fail "release $tag has no SHA256SUMS yet; install a named version with SLOOKS_INSTALL_VERSION, or try again after the next release"
 
+name=slooks
+repo=zgeoff/slooks
 asset=$name-$os-$arch
-awk -v name="$asset" '$2 == name { found = 1 } END { exit !found }' "$tmp/SHA256SUMS" ||
-  fail "SHA256SUMS for $tag lists no $asset"
+want=$(awk -v name="$asset" '$2 == name { print $1 }' "$tmp/SHA256SUMS")
+[ -n "$want" ] || fail "SHA256SUMS for $tag lists no $asset"
 
 echo "slooks: downloading $asset $tag"
 curl -fsSL "$releases/download/$tag/$asset" -o "$tmp/$asset" || fail "cannot download $asset $tag"
 
-want=$(awk -v name="$asset" '$2 == name { print $1 }' "$tmp/SHA256SUMS")
 if command -v sha256sum > /dev/null 2>&1; then
   got=$(sha256sum "$tmp/$asset" | cut -d' ' -f1)
 else
