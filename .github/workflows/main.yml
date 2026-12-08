@@ -158,7 +158,7 @@ jobs:
     with:
       artifact: binaries
       sums-sha256: ${{ needs.binaries.outputs.sums-sha256 }}
-      tag-match: '@zgeoff/slooks@*'
+      tag-match: '@zgeoff/slooks@[0-9]*.[0-9]*.[0-9]*'
 
   # Points the Homebrew formula at the binaries that release-assets attached.
   # The tap is a second repository, so the release App has to be installed on
