@@ -22,10 +22,9 @@ exists anywhere in CI.
 Nothing builds again for a release: each release job ships the files that an earlier job of the same
 run built and tested.
 
-The `publish` and `release-assets` jobs ship only when the release tag points at the run's own
-commit. When another push lands while the merge's run still waits in the queue, the newer run
-replaces it. The newer run then tags the release at the older merge commit and ships nothing for it,
-with a warning. No workflow in this repo ships that release afterwards.
+A release gets all its files, or the main run goes red. When the run has no release at its own
+commit, `release-assets` fails if the newest release lacks its `SHA256SUMS`, as happens when a newer
+push replaced the run that should have shipped it. Ship the next release to fix it.
 
 ## Binaries
 
@@ -97,12 +96,8 @@ machine and prints the trusted publisher settings to add.
 - The release PR is open and nothing merged: check its required checks. The `release` job waits 15
   minutes for them, then leaves the PR open; the next push run tries the merge again. When the token
   step failed, fix the App secret or installation, then rerun the failed jobs.
-- The release is tagged and a later job failed: rerun the failed jobs of that run in the Actions
-  tab, within 7 days, while its artifacts last. `publish` skips a version npm already holds, and
-  `release-assets` uploads only the files the release lacks.
-- `release-assets` fails on a file of the same name with other content: a failed upload can leave
-  an empty placeholder asset on the release. Delete the placeholder from the release, then rerun the
-  failed jobs.
+- The release is tagged and `release-assets` failed: the release lacks its files. Ship the next
+  release; `publish` skips a version npm already holds.
 - `publish` fails with `ENEEDAUTH`: npm's trusted publisher is set to another workflow or
   environment. Fix it as [npm trusted publisher](#npm-trusted-publisher) says, then rerun the failed
   jobs.

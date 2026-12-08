@@ -142,8 +142,9 @@ jobs:
       packed: ${{ needs.pack.outputs.packed }}
 
   # Attaches the binaries that this run built, with their SHA256SUMS, to the
-  # release whose tag points at this run's commit, and attests them. It
-  # attaches nothing when no release tag points at this commit.
+  # release whose tag points at this run's commit, and attests them. When no
+  # release points at this commit, it fails if the newest release lacks its
+  # SHA256SUMS.
   release-assets:
     needs: [release, binaries]
     if: >-
@@ -153,7 +154,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-    uses: zgeoff/tools/.github/workflows/release-assets.yml@224a6e0fc70d68bc0c9e1a95704fb4eb5ef101c8 # main
+    uses: zgeoff/tools/.github/workflows/release-assets.yml@ff97f3d4ea6d8a473085949a8851aef27ee0e9a8 # main
     with:
       artifact: binaries
       sums-sha256: ${{ needs.binaries.outputs.sums-sha256 }}
