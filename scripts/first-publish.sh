@@ -37,6 +37,6 @@ Now enable trusted publishing so CI can release future versions:
        organization or user: zgeoff
        repository:           slooks
        workflow filename:    main.yml
-       environment:          (leave empty)
+       environment:          release
        allowed actions:      allow npm publish
 MSG
