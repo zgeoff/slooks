@@ -23,7 +23,9 @@
     "build:binaries": "bash scripts/build-binaries.sh",
     "audit": "bun audit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "ci:pack": "bash scripts/pack-npm-tarball.sh",
+    "ci:update-homebrew-tap": "bash scripts/update-homebrew-tap.sh"
   },
   "dependencies": {
     "@slack/socket-mode": "^2.0.7",

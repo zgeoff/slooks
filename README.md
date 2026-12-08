@@ -40,8 +40,10 @@ curl -fsSL https://raw.githubusercontent.com/zgeoff/slooks/main/install.sh | sh
 ```
 
 Prebuilt binaries cover macOS and Linux, arm64 and x64. The install script puts `slooks` in
-`~/.local/bin`; set `SLOOKS_INSTALL_DIR` to change that. Checksums are on the
-[releases page](https://github.com/zgeoff/slooks/releases).
+`~/.local/bin`; set `SLOOKS_INSTALL_DIR` to change that, `SLOOKS_INSTALL_VERSION` to pick a release
+other than the latest, and `SLOOKS_RELEASES_URL` to install from another releases page. It checks the
+binary against the release's `SHA256SUMS`, and against its build provenance when `gh` is logged in,
+and installs nothing when a check fails.
 
 From source, with [Bun](https://bun.sh):
 
