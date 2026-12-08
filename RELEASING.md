@@ -99,8 +99,9 @@ machine and prints the trusted publisher settings to add.
 - The release is tagged and a later job failed: rerun the failed jobs of that run in the Actions
   tab, within 7 days, while its artifacts last. `publish` skips a version npm already holds, and
   `release-assets` uploads only the files the release lacks.
-- `publish` fails with `ENEEDAUTH`: npm's trusted publisher is set to another workflow or environment. Fix
-  it as [npm trusted publisher](#npm-trusted-publisher) says, then rerun the failed jobs.
+- `publish` fails with `ENEEDAUTH`: npm's trusted publisher is set to another workflow or
+  environment. Fix it as [npm trusted publisher](#npm-trusted-publisher) says, then rerun the failed
+  jobs.
 - To cut a specific version, put `Release-As: X.Y.Z` in the footer of a commit that lands on `main`.
   With squash merges, that is the squash commit body:
   `gh pr merge <n> --squash --body 'Release-As: X.Y.Z'`.
